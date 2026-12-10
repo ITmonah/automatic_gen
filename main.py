@@ -133,11 +133,13 @@ def generate_analysis(review, use_schema=False, stats=None, *, feedback=None):
     return request_llm(prompt, review, stats, response_format)
 
 
-def analyze_with_retry(review, use_schema=False, stats=None):
+def analyze_with_retry(review, use_schema=False, stats=None, *, responses=None):
     feedback = None
     max_attempts = 3
     for attempt in range(1, max_attempts + 1):
         content = generate_analysis(review, use_schema, stats, feedback=feedback)
+        if responses is not None:
+            responses.append(content)
         try:
             return ReviewAnalysis.model_validate_json(content)
         except ValidationError as error:
