@@ -9,7 +9,7 @@ from typing import Literal
 
 import requests
 from dotenv import load_dotenv
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 load_dotenv(Path(__file__).with_name(".env"))
 
@@ -116,7 +116,7 @@ def request_llm(prompt, text, stats=None, response_format=None):
         raise ValueError("Некорректный ответ API") from error
 
 
-def generate_analysis(review, use_schema=False, stats=None):
+def generate_analysis(review, use_schema=False, stats=None, *, feedback=None):
     response_format = None
     if use_schema:
         response_format = {
@@ -127,7 +127,28 @@ def generate_analysis(review, use_schema=False, stats=None):
                 "schema": ReviewAnalysis.model_json_schema(),
             },
         }
-    return request_llm(STRUCTURED_PROMPT, review, stats, response_format)
+    prompt = STRUCTURED_PROMPT
+    if feedback:
+        prompt += "\n\nИсправь ошибки предыдущего ответа:\n" + feedback
+    return request_llm(prompt, review, stats, response_format)
+
+
+def analyze_with_retry(review, use_schema=False, stats=None):
+    feedback = None
+    max_attempts = 3
+    for attempt in range(1, max_attempts + 1):
+        content = generate_analysis(review, use_schema, stats, feedback=feedback)
+        try:
+            return ReviewAnalysis.model_validate_json(content)
+        except ValidationError as error:
+            details = []
+            for item in error.errors(include_url=False, include_context=False, include_input=False):
+                location = item["loc"]
+                field = location[0] if location and location[0] in ReviewAnalysis.model_fields else "Ответ"
+                details.append(f"{field}: {item['msg']}")
+            feedback = "\n".join(details)
+            if attempt == max_attempts:
+                raise ValueError(f"После {attempt} попыток анализ не прошёл проверку.\n{feedback}") from error
 
 
 def call_llm(prompt, text, fields, stats=None):
