@@ -41,6 +41,9 @@ def check_video_compatibility(
     monitor_supports_dp: bool | None = None,
 ) -> dict[str, str]:
     """Проверяет прямое подключение монитора по USB-C через DisplayPort Alt Mode."""
+    for value in (source_supports_dp, monitor_supports_dp):
+        if value is not None and not isinstance(value, bool):
+            raise ValueError("Поддержка DisplayPort Alt Mode задаётся как true, false или null")
     product = get_product(product_id)
     if "supports_video" not in product:
         raise ValueError(f"Товар {product_id} не является кабелем USB-C")
@@ -51,3 +54,38 @@ def check_video_compatibility(
     if source_supports_dp is None or monitor_supports_dp is None:
         return {"status": "unknown", "reason": "Уточните поддержку DisplayPort Alt Mode на источнике и мониторе."}
     return {"status": "compatible", "reason": "Кабель передаёт видео, оба устройства поддерживают DisplayPort Alt Mode."}
+
+
+PRODUCT_ID = {"type": "string", "description": "Артикул, явно указанный клиентом"}
+TOOL_FUNCTIONS = {
+    "get_product": get_product,
+    "get_support_policy": get_support_policy,
+    "check_video_compatibility": check_video_compatibility,
+}
+
+
+def tool_schema(name, properties, required):
+    return {
+        "type": "function",
+        "function": {
+            "name": name,
+            "description": TOOL_FUNCTIONS[name].__doc__,
+            "parameters": {
+                "type": "object",
+                "properties": properties,
+                "required": required,
+                "additionalProperties": False,
+            },
+        },
+    }
+
+
+TOOLS = [
+    tool_schema("get_product", {"product_id": PRODUCT_ID}, ["product_id"]),
+    tool_schema("get_support_policy", {"topic": {"type": "string", "enum": list(POLICIES)}}, ["topic"]),
+    tool_schema("check_video_compatibility", {
+        "product_id": PRODUCT_ID,
+        "source_supports_dp": {"type": "boolean", "description": "Поддержка Alt Mode у источника. Пропусти поле, если неизвестно."},
+        "monitor_supports_dp": {"type": "boolean", "description": "Поддержка Alt Mode у монитора. Пропусти поле, если неизвестно."},
+    }, ["product_id"]),
+]

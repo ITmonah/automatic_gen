@@ -85,3 +85,14 @@ analyze_with_retry проверяет ответ через Pydantic. При о�
 ```powershell
 python -c "import support_tools as s; print(s.get_product('thermos-t500')); print(s.get_support_policy('defect')); print(s.check_video_compatibility('cable-c200'))"
 ```
+
+ДЗ 3. Tool Calling
+
+`--tools` запускает workflow с инструментами. На этапе ответа модель получает их JSON Schema. Python выполняет вызовы и возвращает результаты модели. Допускается до шести запросов к модели на этапе ответа.
+
+```powershell
+python main.py --tools "Какой объём у термоса thermos-t500?"
+python main.py --tools "Подойдёт ли кабель cable-c200 для монитора с USB-C? Характеристики портов я не знаю."
+```
+
+В проверочном прогоне `get_product` вернул объём 500 мл. Во втором примере сначала `check_video_compatibility` вернул `unknown`, затем `get_support_policy` вернул правило уточнения. Модель попросила проверить поддержку DisplayPort Alt Mode у обоих устройств. Вызовы и результаты выводятся в stderr, ответ клиенту входит в итоговый JSON.
