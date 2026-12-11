@@ -69,3 +69,19 @@ analyze_with_retry проверяет ответ через Pydantic. При о�
 Команда `python main.py --workflow "Крышка термоса протекает."` запускает оба этапа. После трёх ошибок валидации workflow завершает работу до генерации ответа.
 
 Открыть `experiments.ipynb` из папки проекта и выбрать Python с установленными зависимостями. Ячейка «Задание 5. Интеграция» проверяет обычный запуск, исправление после повтора и остановку по лимиту.
+
+ДЗ 3. Инструменты
+
+В `support_tools.py` три функции для работы с локальными учебными данными.
+
+- `get_product(product_id)` возвращает характеристики товара, чтобы поддержка могла ответить по данным каталога.
+- `get_support_policy(topic)` возвращает правило по доставке (`delivery`), дефектам (`defect`) или совместимости (`compatibility`).
+- `check_video_compatibility(product_id, source_supports_dp, monitor_supports_dp)` проверяет подключение монитора через DisplayPort Alt Mode по USB-C. При нехватке данных возвращает `unknown`. В ДЗ 1 на вопрос о USB-C оба режима подтвердили совместимость без данных. [Условия DisplayPort Alt Mode](https://www.displayport.org/faq/)
+
+Артикулы в каталоге `cable-c100`, `cable-c200`, `thermos-t500`.
+
+Проверка из корня проекта без API-ключа.
+
+```powershell
+python -c "import support_tools as s; print(s.get_product('thermos-t500')); print(s.get_support_policy('defect')); print(s.check_video_compatibility('cable-c200'))"
+```
