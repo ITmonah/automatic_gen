@@ -1,15 +1,19 @@
 import asyncio
 import json
+import os
 import sys
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
+from anyio import BrokenResourceError, ClosedResourceError, EndOfStream
 from anyio.from_thread import start_blocking_portal
 from mcp import Client, StdioServerParameters, types
+from mcp.client.stdio import stdio_client
 from mcp.server.lowlevel import Server
 from mcp.server.stdio import stdio_server
+from mcp.shared.exceptions import MCPError
 
-from support_tools import TOOLS, call_support_tool
+from support_tools import TOOLS, ToolError, call_support_tool
 
 
 async def list_tools(_context, _params):
@@ -23,9 +27,7 @@ async def list_tools(_context, _params):
 async def call_tool(_context, params):
     try:
         result = call_support_tool(params.name, params.arguments or {})
-    except KeyError:
-        result = {"error": "Неизвестный инструмент"}
-    except (ValueError, TypeError) as error:
+    except ToolError as error:
         result = {"error": str(error)}
     return types.CallToolResult(
         content=[types.TextContent(type="text", text=json.dumps(result, ensure_ascii=False))],
@@ -43,23 +45,36 @@ async def serve():
 @contextmanager
 def open_support_mcp():
     params = StdioServerParameters(command=sys.executable, args=[str(Path(__file__).resolve())])
-    with start_blocking_portal() as portal:
-        with portal.wrap_async_context_manager(Client(params, read_timeout_seconds=10)) as client:
+    with ExitStack() as stack:
+        portal = stack.enter_context(start_blocking_portal())
+        errlog = sys.stderr
+        try:
+            errlog.fileno()
+        except (AttributeError, OSError, ValueError):
+            # Jupyter's stderr may have no OS handle to pass to the child process.
+            errlog = stack.enter_context(open(os.devnull, "w", encoding="utf-8"))
+        transport = stdio_client(params, errlog=errlog)
+        try:
+            client = stack.enter_context(portal.wrap_async_context_manager(Client(transport, read_timeout_seconds=10)))
             listing = portal.call(client.list_tools)
-            tools = [{"type": "function", "function": {
-                "name": tool.name, "description": tool.description, "parameters": tool.input_schema,
-            }} for tool in listing.tools]
+        except Exception as error:
+            raise ToolError("Не удалось подключиться к локальному MCP-серверу") from error
+        tools = [{"type": "function", "function": {
+            "name": tool.name, "description": tool.description, "parameters": tool.input_schema,
+        }} for tool in listing.tools]
 
-            def execute(name, arguments):
+        def execute(name, arguments):
+            try:
                 result = portal.call(client.call_tool, name, arguments)
-                if result.structured_content is not None:
-                    return result.structured_content
-                if result.is_error:
-                    message = "\n".join(block.text for block in result.content if isinstance(block, types.TextContent))
-                    return {"error": message or "Ошибка MCP-инструмента"}
-                return {"error": "MCP не вернул структурированный результат"}
+            except (MCPError, OSError, BrokenResourceError, ClosedResourceError, EndOfStream) as error:
+                raise ToolError("Не удалось выполнить вызов через MCP") from error
+            if result.structured_content is not None:
+                return result.structured_content
+            if result.is_error:
+                return {"error": "Ошибка MCP-инструмента"}
+            return {"error": "MCP не вернул структурированный результат"}
 
-            yield tools, execute
+        yield tools, execute
 
 
 if __name__ == "__main__":
