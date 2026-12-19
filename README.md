@@ -72,18 +72,18 @@ analyze_with_retry проверяет ответ через Pydantic. При о�
 
 ДЗ 3. Инструменты
 
-В `support_tools.py` три функции для работы с локальными учебными данными.
+В `support_tools.py` три функции для разбора жалоб на бытовую технику по учебному каталогу.
 
-- `get_product(product_id)` возвращает характеристики товара, чтобы поддержка могла ответить по данным каталога.
-- `get_support_policy(topic)` возвращает правило по доставке (`delivery`), дефектам (`defect`) или совместимости (`compatibility`).
-- `check_video_compatibility(product_id, source_supports_dp, monitor_supports_dp)` проверяет подключение монитора через DisplayPort Alt Mode по USB-C. При нехватке данных возвращает `unknown`. В ДЗ 1 на вопрос о USB-C оба режима подтвердили совместимость без данных. [Условия DisplayPort Alt Mode](https://www.displayport.org/faq/)
+- `get_product(product_id)` находит модель, характеристики и длительность гарантии.
+- `check_warranty(product_id, purchase_date, check_date)` рассчитывает срок гарантии по каталогу. Если дата покупки неизвестна, возвращает `unknown`. Без даты проверки берётся сегодняшний день.
+- `get_support_policy(topic)` подсказывает следующий шаг при неисправности с учётом срока гарантии.
 
-Артикулы в каталоге `cable-c100`, `cable-c200`, `thermos-t500`.
+Артикулы в каталоге `kettle-k100`, `blender-b200`, `vacuum-v300`. Даты задаются в формате `ГГГГ-ММ-ДД`, день покупки входит в срок.
 
 Проверка из корня проекта без API-ключа.
 
 ```powershell
-python -c "import support_tools as s; print(s.get_product('thermos-t500')); print(s.get_support_policy('defect')); print(s.check_video_compatibility('cable-c200'))"
+python -c "import support_tools as s; print(s.get_product('kettle-k100')); print(s.check_warranty('kettle-k100', '2026-03-10', '2026-06-15')); print(s.get_support_policy('warranty_active'))"
 ```
 
 ДЗ 3. Tool Calling
@@ -91,8 +91,16 @@ python -c "import support_tools as s; print(s.get_product('thermos-t500')); prin
 `--tools` запускает workflow с инструментами. На этапе ответа модель получает их JSON Schema. Python выполняет вызовы и возвращает результаты модели. Допускается до шести запросов к модели на этапе ответа.
 
 ```powershell
-python main.py --tools "Какой объём у термоса thermos-t500?"
-python main.py --tools "Подойдёт ли кабель cable-c200 для монитора с USB-C? Характеристики портов я не знаю."
+python main.py --tools "Какой объём у чайника kettle-k100?"
+python main.py --tools "Чайник kettle-k100 перестал греть. Купил 2026-03-10. Действует ли гарантия на 2026-06-15 и что делать?"
 ```
 
-В проверочном прогоне `get_product` вернул объём 500 мл. Во втором примере сначала `check_video_compatibility` вернул `unknown`, затем `get_support_policy` вернул правило уточнения. Модель попросила проверить поддержку DisplayPort Alt Mode у обоих устройств. Вызовы и результаты выводятся в stderr, ответ клиенту входит в итоговый JSON.
+На первом запросе нужен `get_product`. Во втором `check_warranty` проверяет срок, а `get_support_policy` даёт порядок действий для полученного статуса. Вызовы и результаты выводятся в stderr, ответ клиенту входит в итоговый JSON.
+
+ДЗ 3. MCP
+
+`support_mcp.py` публикует все три функции через stdio. Клиент запускает сервер, получает список инструментов и выполняет запросы модели через MCP.
+
+```powershell
+python main.py --mcp "Чайник kettle-k100 перестал греть. Купил 2026-03-10. Действует ли гарантия на 2026-06-15 и что делать?"
+```
