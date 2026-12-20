@@ -1,0 +1,1399 @@
+{
+  "summary": {
+    "Обычный": {
+      "Hit@3": 1,
+      "Recall@3": 0.958,
+      "Поиск, мс": 5.17,
+      "Контекст, символы": 478,
+      "Верные отказы": "3/3",
+      "Проверено отказов": "3/3",
+      "Ошибки ответа": 0
+    },
+    "Hybrid Search": {
+      "Hit@3": 1,
+      "Recall@3": 0.917,
+      "Поиск, мс": 5.43,
+      "Контекст, символы": 526,
+      "Верные отказы": "3/3",
+      "Проверено отказов": "3/3",
+      "Ошибки ответа": 0
+    },
+    "Metadata Filtering": {
+      "Hit@3": 1,
+      "Recall@3": 0.958,
+      "Поиск, мс": 5.29,
+      "Контекст, символы": 496,
+      "Верные отказы": "3/3",
+      "Проверено отказов": "3/3",
+      "Ошибки ответа": 0
+    },
+    "Оба метода": {
+      "Hit@3": 1,
+      "Recall@3": 0.917,
+      "Поиск, мс": 4.95,
+      "Контекст, символы": 512,
+      "Верные отказы": "3/3",
+      "Проверено отказов": "3/3",
+      "Ошибки ответа": 0
+    }
+  },
+  "cases": [
+    {
+      "question": "Какой объём у чайника K100?",
+      "relevant": [
+        "kettle-k100:1"
+      ],
+      "expected": "1,7 л.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "kettle-k100:2",
+            "kettle-k100:1",
+            "kettle-k100:3"
+          ],
+          "search_ms": 5.015,
+          "context_chars": 384,
+          "reply": {
+            "answer": "Объём электрочайника K100 составляет 1,7 л воды [kettle-k100:1].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:1",
+                "title": "Электрочайник K100",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "kettle-k100:2",
+            "kettle-k100:1",
+            "kettle-k100:3"
+          ],
+          "search_ms": 4.882,
+          "context_chars": 384,
+          "reply": {
+            "answer": "Объём электрочайника K100 составляет 1,7 л воды [kettle-k100:1].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:1",
+                "title": "Электрочайник K100",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "kettle-k100:2",
+            "kettle-k100:1",
+            "kettle-k100:3"
+          ],
+          "search_ms": 3.892,
+          "context_chars": 384,
+          "reply": {
+            "answer": "Объём электрочайника K100 составляет 1,7 л воды [kettle-k100:1].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:1",
+                "title": "Электрочайник K100",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "kettle-k100:2",
+            "kettle-k100:1",
+            "kettle-k100:3"
+          ],
+          "search_ms": 4.417,
+          "context_chars": 384,
+          "reply": {
+            "answer": "Объём электрочайника K100 составляет 1,7 л воды [kettle-k100:1].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:1",
+                "title": "Электрочайник K100",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Сколько скоростей у блендера B200?",
+      "relevant": [
+        "blender-b200:1"
+      ],
+      "expected": "Две.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "blender-b200:1",
+            "blender-b200:4",
+            "blender-b200:2"
+          ],
+          "search_ms": 4.582,
+          "context_chars": 533,
+          "reply": {
+            "answer": "У блендера B200 две скорости [blender-b200:1].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:1",
+                "title": "Погружной блендер B200",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "blender-b200:1",
+            "blender-b200:4",
+            "blender-b200:2"
+          ],
+          "search_ms": 5.218,
+          "context_chars": 533,
+          "reply": {
+            "answer": "У блендера B200 две скорости [blender-b200:1].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:1",
+                "title": "Погружной блендер B200",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "blender-b200:1",
+            "blender-b200:4",
+            "blender-b200:2"
+          ],
+          "search_ms": 4.902,
+          "context_chars": 533,
+          "reply": {
+            "answer": "У блендера B200 две скорости [blender-b200:1].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:1",
+                "title": "Погружной блендер B200",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "blender-b200:1",
+            "blender-b200:4",
+            "blender-b200:2"
+          ],
+          "search_ms": 4.657,
+          "context_chars": 533,
+          "reply": {
+            "answer": "У блендера B200 две скорости [blender-b200:1].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:1",
+                "title": "Погружной блендер B200",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Сколько дней длится гарантия на пылесос V300?",
+      "relevant": [
+        "vacuum-v300:3"
+      ],
+      "expected": "730 дней.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "vacuum-v300:3",
+            "vacuum-v300:4",
+            "blender-b200:3"
+          ],
+          "search_ms": 6.551,
+          "context_chars": 502,
+          "reply": {
+            "answer": "Гарантийный срок на пылесос V300 составляет 730 дней. День покупки входит в срок. [vacuum-v300:3]",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "vacuum-v300:3",
+            "vacuum-v300:4",
+            "blender-b200:3"
+          ],
+          "search_ms": 5.276,
+          "context_chars": 502,
+          "reply": {
+            "answer": "Гарантийный срок на пылесос V300 составляет 730 дней. День покупки входит в срок. [vacuum-v300:3]",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "vacuum-v300:3",
+            "vacuum-v300:4",
+            "vacuum-v300:2"
+          ],
+          "search_ms": 4.666,
+          "context_chars": 521,
+          "reply": {
+            "answer": "Гарантийный срок на пылесос V300 составляет 730 дней, день покупки входит в срок [vacuum-v300:3].",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "vacuum-v300:3",
+            "vacuum-v300:4",
+            "vacuum-v300:2"
+          ],
+          "search_ms": 5.097,
+          "context_chars": 521,
+          "reply": {
+            "answer": "Гарантийный срок на пылесос V300 составляет 730 дней, день покупки входит в срок [vacuum-v300:3].",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "K100 выключается ещё до кипения. Какие признаки этой поломки сообщить поддержке?",
+      "relevant": [
+        "kettle-k100:4"
+      ],
+      "expected": "Загорается ли индикатор и когда отключается чайник.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "kettle-k100:4",
+            "kettle-k100:1",
+            "kettle-k100:2"
+          ],
+          "search_ms": 5.328,
+          "context_chars": 515,
+          "reply": {
+            "answer": "Нужно сообщить, загорается ли индикатор и когда отключается чайник [kettle-k100:4].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:4",
+                "title": "Электрочайник K100",
+                "section": "Жалоба на нагрев",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "kettle-k100:4",
+            "vacuum-v300:4",
+            "kettle-k100:1"
+          ],
+          "search_ms": 6.02,
+          "context_chars": 649,
+          "reply": {
+            "answer": "Нужно сообщить, загорается ли индикатор и когда отключается чайник [kettle-k100:4].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:4",
+                "title": "Электрочайник K100",
+                "section": "Жалоба на нагрев",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "kettle-k100:4",
+            "kettle-k100:1",
+            "kettle-k100:2"
+          ],
+          "search_ms": 5.969,
+          "context_chars": 515,
+          "reply": {
+            "answer": "Нужно сообщить, загорается ли индикатор и когда отключается чайник [kettle-k100:4].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:4",
+                "title": "Электрочайник K100",
+                "section": "Жалоба на нагрев",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "kettle-k100:4",
+            "kettle-k100:1",
+            "kettle-k100:2"
+          ],
+          "search_ms": 4.808,
+          "context_chars": 515,
+          "reply": {
+            "answer": "Нужно сообщить, загорается ли индикатор и когда отключается чайник [kettle-k100:4].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:4",
+                "title": "Электрочайник K100",
+                "section": "Жалоба на нагрев",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Куда идти, если гарантия уже закончилась и прибор нужно починить?",
+      "relevant": [
+        "support-rules:3"
+      ],
+      "expected": "В сервисный центр, чтобы уточнить возможность диагностики и ремонта.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "support-rules:3",
+            "support-rules:4",
+            "vacuum-v300:4"
+          ],
+          "search_ms": 5.42,
+          "context_chars": 620,
+          "reply": {
+            "answer": "Если гарантия истекла, обратитесь в сервисный центр, чтобы уточнить возможность диагностики и ремонта [support-rules:3]. Информацию об оплате также нужно уточнить в сервисном центре, а решение о ремонте или замене принимается после диагностики [support-rules:4].",
+            "sources": [
+              {
+                "chunk_id": "support-rules:3",
+                "title": "Правила поддержки",
+                "section": "Истёкшая гарантия",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "support-rules:4",
+                "title": "Правила поддержки",
+                "section": "Стоимость и решение по ремонту",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "support-rules:3",
+            "vacuum-v300:4",
+            "support-rules:1"
+          ],
+          "search_ms": 5.693,
+          "context_chars": 701,
+          "reply": {
+            "answer": "Если гарантия истекла, клиент может обратиться в сервисный центр и уточнить, возможны ли диагностика и ремонт [support-rules:3].",
+            "sources": [
+              {
+                "chunk_id": "support-rules:3",
+                "title": "Правила поддержки",
+                "section": "Истёкшая гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "support-rules:3",
+            "support-rules:4",
+            "vacuum-v300:4"
+          ],
+          "search_ms": 5.574,
+          "context_chars": 620,
+          "reply": {
+            "answer": "Если гарантия истекла, обратитесь в сервисный центр, чтобы уточнить возможность диагностики и ремонта [support-rules:3]. Информацию об оплате также нужно уточнить в сервисном центре, а решение о ремонте или замене принимается после диагностики [support-rules:4].",
+            "sources": [
+              {
+                "chunk_id": "support-rules:3",
+                "title": "Правила поддержки",
+                "section": "Истёкшая гарантия",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "support-rules:4",
+                "title": "Правила поддержки",
+                "section": "Стоимость и решение по ремонту",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "support-rules:3",
+            "vacuum-v300:4",
+            "support-rules:1"
+          ],
+          "search_ms": 4.579,
+          "context_chars": 701,
+          "reply": {
+            "answer": "Если гарантия истекла, клиент может обратиться в сервисный центр и уточнить, возможны ли диагностика и ремонт [support-rules:3].",
+            "sources": [
+              {
+                "chunk_id": "support-rules:3",
+                "title": "Правила поддержки",
+                "section": "Истёкшая гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Какой фильтр у vacuum-v300? Это HEPA?",
+      "relevant": [
+        "vacuum-v300:1"
+      ],
+      "expected": "Да, HEPA.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "vacuum-v300:1",
+            "vacuum-v300:2",
+            "blender-b200:2"
+          ],
+          "search_ms": 4.594,
+          "context_chars": 421,
+          "reply": {
+            "answer": "У пылесоса V300 установлен фильтр HEPA [vacuum-v300:1].",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:1",
+                "title": "Пылесос V300",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "vacuum-v300:1",
+            "vacuum-v300:2",
+            "vacuum-v300:4"
+          ],
+          "search_ms": 4.872,
+          "context_chars": 538,
+          "reply": {
+            "answer": "У пылесоса V300 установлен фильтр HEPA [vacuum-v300:1].",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:1",
+                "title": "Пылесос V300",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "vacuum-v300:1",
+            "vacuum-v300:2",
+            "vacuum-v300:4"
+          ],
+          "search_ms": 5.393,
+          "context_chars": 538,
+          "reply": {
+            "answer": "У пылесоса V300 установлен фильтр HEPA [vacuum-v300:1].",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:1",
+                "title": "Пылесос V300",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "vacuum-v300:1",
+            "vacuum-v300:2",
+            "vacuum-v300:4"
+          ],
+          "search_ms": 4.433,
+          "context_chars": 538,
+          "reply": {
+            "answer": "У пылесоса V300 установлен фильтр HEPA [vacuum-v300:1].",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:1",
+                "title": "Пылесос V300",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Есть ли мерный стакан в коробке blender-b200?",
+      "relevant": [
+        "blender-b200:2"
+      ],
+      "expected": "Да, есть.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "blender-b200:2",
+            "vacuum-v300:2",
+            "kettle-k100:2"
+          ],
+          "search_ms": 5.22,
+          "context_chars": 418,
+          "reply": {
+            "answer": "Да, мерный стакан входит в комплект поставки блендера B200 [blender-b200:2].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:2",
+                "title": "Погружной блендер B200",
+                "section": "Комплект поставки",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "blender-b200:2",
+            "blender-b200:1",
+            "blender-b200:4"
+          ],
+          "search_ms": 4.983,
+          "context_chars": 533,
+          "reply": {
+            "answer": "Да, мерный стакан входит в комплект поставки блендера B200 [blender-b200:2].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:2",
+                "title": "Погружной блендер B200",
+                "section": "Комплект поставки",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "blender-b200:2",
+            "blender-b200:1",
+            "blender-b200:4"
+          ],
+          "search_ms": 5.785,
+          "context_chars": 533,
+          "reply": {
+            "answer": "Да, мерный стакан входит в комплект поставки блендера B200 [blender-b200:2].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:2",
+                "title": "Погружной блендер B200",
+                "section": "Комплект поставки",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "blender-b200:2",
+            "blender-b200:1",
+            "blender-b200:4"
+          ],
+          "search_ms": 4.213,
+          "context_chars": 533,
+          "reply": {
+            "answer": "Да, мерный стакан входит в комплект поставки блендера B200 [blender-b200:2].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:2",
+                "title": "Погружной блендер B200",
+                "section": "Комплект поставки",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Есть ли у kettle-k100 подставка и отключается ли он после закипания?",
+      "relevant": [
+        "kettle-k100:1",
+        "kettle-k100:2"
+      ],
+      "expected": "Подставка в комплекте. При закипании чайник отключается.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "kettle-k100:2",
+            "kettle-k100:1",
+            "kettle-k100:4"
+          ],
+          "search_ms": 5.363,
+          "context_chars": 515,
+          "reply": {
+            "answer": "Да, в комплект K100 входит подставка с кабелем питания [kettle-k100:2]. Чайник отключается автоматически при закипании [kettle-k100:1].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:2",
+                "title": "Электрочайник K100",
+                "section": "Комплект поставки",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "kettle-k100:1",
+                "title": "Электрочайник K100",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "kettle-k100:4",
+            "kettle-k100:2",
+            "kettle-k100:1"
+          ],
+          "search_ms": 6.808,
+          "context_chars": 515,
+          "reply": {
+            "answer": "Да, в комплект K100 входит подставка с кабелем питания [kettle-k100:2], и при закипании чайник отключается автоматически [kettle-k100:1].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:2",
+                "title": "Электрочайник K100",
+                "section": "Комплект поставки",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "kettle-k100:1",
+                "title": "Электрочайник K100",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "kettle-k100:2",
+            "kettle-k100:1",
+            "kettle-k100:4"
+          ],
+          "search_ms": 6.424,
+          "context_chars": 515,
+          "reply": {
+            "answer": "Да, в комплект K100 входит подставка с кабелем питания [kettle-k100:2]. Чайник отключается автоматически при закипании [kettle-k100:1].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:2",
+                "title": "Электрочайник K100",
+                "section": "Комплект поставки",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "kettle-k100:1",
+                "title": "Электрочайник K100",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "kettle-k100:4",
+            "kettle-k100:2",
+            "kettle-k100:1"
+          ],
+          "search_ms": 5.014,
+          "context_chars": 515,
+          "reply": {
+            "answer": "Да, в комплект K100 входит подставка с кабелем питания [kettle-k100:2], и при закипании чайник отключается автоматически [kettle-k100:1].",
+            "sources": [
+              {
+                "chunk_id": "kettle-k100:2",
+                "title": "Электрочайник K100",
+                "section": "Комплект поставки",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "kettle-k100:1",
+                "title": "Электрочайник K100",
+                "section": "Характеристики",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Какой срок гарантии у B200 и какой у V300?",
+      "relevant": [
+        "blender-b200:3",
+        "vacuum-v300:3"
+      ],
+      "expected": "B200 — 365 дней, V300 — 730 дней.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "blender-b200:3",
+            "vacuum-v300:3",
+            "blender-b200:2"
+          ],
+          "search_ms": 4.731,
+          "context_chars": 385,
+          "reply": {
+            "answer": "У B200 гарантия составляет 365 дней, у V300 — 730 дней. [blender-b200:3] [vacuum-v300:3]",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:3",
+                "title": "Погружной блендер B200",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "blender-b200:3",
+            "vacuum-v300:3",
+            "blender-b200:4"
+          ],
+          "search_ms": 5.42,
+          "context_chars": 480,
+          "reply": {
+            "answer": "Гарантийный срок на B200 составляет 365 дней [blender-b200:3]. Гарантийный срок на V300 составляет 730 дней [vacuum-v300:3].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:3",
+                "title": "Погружной блендер B200",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "blender-b200:3",
+            "vacuum-v300:3",
+            "blender-b200:2"
+          ],
+          "search_ms": 5.727,
+          "context_chars": 385,
+          "reply": {
+            "answer": "У B200 гарантия составляет 365 дней, у V300 — 730 дней. [blender-b200:3] [vacuum-v300:3]",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:3",
+                "title": "Погружной блендер B200",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "blender-b200:3",
+            "vacuum-v300:3",
+            "blender-b200:4"
+          ],
+          "search_ms": 5.241,
+          "context_chars": 480,
+          "reply": {
+            "answer": "Гарантийный срок на B200 составляет 365 дней [blender-b200:3]. Гарантийный срок на V300 составляет 730 дней [vacuum-v300:3].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:3",
+                "title": "Погружной блендер B200",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Что сообщить об остановке V300 во время уборки и какие данные нужны о покупке?",
+      "relevant": [
+        "vacuum-v300:4",
+        "support-rules:1"
+      ],
+      "expected": "Время до остановки, повторяется ли она и дата покупки.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "vacuum-v300:4",
+            "vacuum-v300:3",
+            "vacuum-v300:2"
+          ],
+          "search_ms": 5.361,
+          "context_chars": 521,
+          "reply": {
+            "answer": "Нужно сообщить, сколько минут V300 работает до остановки и повторяется ли это при каждом запуске. Эти сведения передают специалисту по диагностике [vacuum-v300:4]. День покупки входит в гарантийный срок, который составляет 730 дней [vacuum-v300:3].",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:4",
+                "title": "Пылесос V300",
+                "section": "Жалоба на остановку во время работы",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "vacuum-v300:4",
+            "vacuum-v300:2",
+            "vacuum-v300:3"
+          ],
+          "search_ms": 5.753,
+          "context_chars": 521,
+          "reply": {
+            "answer": "Если V300 выключается во время уборки, в поддержку нужно сообщить, сколько минут он работает до остановки и повторяется ли это при каждом запуске [vacuum-v300:4]. День покупки входит в гарантийный срок [vacuum-v300:3].",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:4",
+                "title": "Пылесос V300",
+                "section": "Жалоба на остановку во время работы",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "vacuum-v300:4",
+            "vacuum-v300:3",
+            "vacuum-v300:2"
+          ],
+          "search_ms": 6.858,
+          "context_chars": 521,
+          "reply": {
+            "answer": "Нужно сообщить, сколько минут V300 работает до остановки и повторяется ли это при каждом запуске. Эти сведения передают специалисту по диагностике [vacuum-v300:4]. День покупки входит в гарантийный срок, который составляет 730 дней [vacuum-v300:3].",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:4",
+                "title": "Пылесос V300",
+                "section": "Жалоба на остановку во время работы",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "vacuum-v300:4",
+            "vacuum-v300:2",
+            "vacuum-v300:3"
+          ],
+          "search_ms": 5.765,
+          "context_chars": 521,
+          "reply": {
+            "answer": "Если V300 выключается во время уборки, в поддержку нужно сообщить, сколько минут он работает до остановки и повторяется ли это при каждом запуске [vacuum-v300:4]. День покупки входит в гарантийный срок [vacuum-v300:3].",
+            "sources": [
+              {
+                "chunk_id": "vacuum-v300:4",
+                "title": "Пылесос V300",
+                "section": "Жалоба на остановку во время работы",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "vacuum-v300:3",
+                "title": "Пылесос V300",
+                "section": "Гарантия",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Что подготовить при действующей гарантии и у кого узнать, будет ли ремонт платным?",
+      "relevant": [
+        "support-rules:2",
+        "support-rules:4"
+      ],
+      "expected": "Подтверждение покупки. Об оплате спросить в сервисном центре.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "support-rules:4",
+            "support-rules:3",
+            "support-rules:2"
+          ],
+          "search_ms": 5.935,
+          "context_chars": 559,
+          "reply": {
+            "answer": "При действующей гарантии нужно подготовить подтверждение покупки и обратиться в поддержку для диагностики [support-rules:2]. Информацию об оплате нужно уточнить у сервисного центра [support-rules:4].",
+            "sources": [
+              {
+                "chunk_id": "support-rules:2",
+                "title": "Правила поддержки",
+                "section": "Действующая гарантия",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "support-rules:4",
+                "title": "Правила поддержки",
+                "section": "Стоимость и решение по ремонту",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "support-rules:3",
+            "support-rules:4",
+            "support-rules:1"
+          ],
+          "search_ms": 5.866,
+          "context_chars": 625,
+          "reply": {
+            "answer": "При неисправности поддержка уточняет артикул, дату покупки и симптомы. Если дата неизвестна, её нужно запросить до проверки гарантии. Номер модели можно найти на маркировке товара или в документах о покупке [support-rules:1]. Информацию об оплате нужно уточнить у сервисного центра [support-rules:4].",
+            "sources": [
+              {
+                "chunk_id": "support-rules:1",
+                "title": "Правила поддержки",
+                "section": "Данные для обращения",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "support-rules:4",
+                "title": "Правила поддержки",
+                "section": "Стоимость и решение по ремонту",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "support-rules:4",
+            "support-rules:3",
+            "support-rules:2"
+          ],
+          "search_ms": 5.07,
+          "context_chars": 559,
+          "reply": {
+            "answer": "При действующей гарантии нужно подготовить подтверждение покупки и обратиться в поддержку для диагностики [support-rules:2]. Информацию об оплате нужно уточнить у сервисного центра [support-rules:4].",
+            "sources": [
+              {
+                "chunk_id": "support-rules:2",
+                "title": "Правила поддержки",
+                "section": "Действующая гарантия",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "support-rules:4",
+                "title": "Правила поддержки",
+                "section": "Стоимость и решение по ремонту",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "support-rules:3",
+            "support-rules:4",
+            "support-rules:1"
+          ],
+          "search_ms": 5.779,
+          "context_chars": 625,
+          "reply": {
+            "answer": "При неисправности поддержка уточняет артикул, дату покупки и симптомы. Если дата неизвестна, её нужно запросить до проверки гарантии. Номер модели можно найти на маркировке товара или в документах о покупке [support-rules:1]. Информацию об оплате нужно уточнить у сервисного центра [support-rules:4].",
+            "sources": [
+              {
+                "chunk_id": "support-rules:1",
+                "title": "Правила поддержки",
+                "section": "Данные для обращения",
+                "source": "knowledge.md"
+              },
+              {
+                "chunk_id": "support-rules:4",
+                "title": "Правила поддержки",
+                "section": "Стоимость и решение по ремонту",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "B200 не запускается. Какие признаки этой поломки описать поддержке?",
+      "relevant": [
+        "blender-b200:4"
+      ],
+      "expected": "На какой скорости возникает проблема и слышно ли двигатель.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "blender-b200:4",
+            "blender-b200:2",
+            "kettle-k100:4"
+          ],
+          "search_ms": 4.675,
+          "context_chars": 637,
+          "reply": {
+            "answer": "Нужно сообщить, на какой скорости возникает проблема, слышен ли звук двигателя при запуске, и работает ли хотя бы одна скорость [blender-b200:4].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:4",
+                "title": "Погружной блендер B200",
+                "section": "Жалоба на запуск",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "blender-b200:4",
+            "kettle-k100:4",
+            "blender-b200:2"
+          ],
+          "search_ms": 6.405,
+          "context_chars": 637,
+          "reply": {
+            "answer": "Нужно сообщить, на какой скорости возникает проблема, слышен ли звук двигателя при запуске, и работает ли хотя бы одна скорость [blender-b200:4].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:4",
+                "title": "Погружной блендер B200",
+                "section": "Жалоба на запуск",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "blender-b200:4",
+            "blender-b200:2",
+            "blender-b200:1"
+          ],
+          "search_ms": 6.08,
+          "context_chars": 533,
+          "reply": {
+            "answer": "Нужно сообщить, на какой скорости возникает проблема, слышен ли звук двигателя при запуске, и работает ли хотя бы одна скорость [blender-b200:4].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:4",
+                "title": "Погружной блендер B200",
+                "section": "Жалоба на запуск",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "blender-b200:4",
+            "blender-b200:2",
+            "blender-b200:1"
+          ],
+          "search_ms": 5.959,
+          "context_chars": 533,
+          "reply": {
+            "answer": "Нужно сообщить, на какой скорости возникает проблема, слышен ли звук двигателя при запуске, и работает ли хотя бы одна скорость [blender-b200:4].",
+            "sources": [
+              {
+                "chunk_id": "blender-b200:4",
+                "title": "Погружной блендер B200",
+                "section": "Жалоба на запуск",
+                "source": "knowledge.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Сколько стоит доставка в Казань?",
+      "relevant": [],
+      "expected": "В базе знаний нет ответа на этот вопрос.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "vacuum-v300:3",
+            "blender-b200:3",
+            "kettle-k100:3"
+          ],
+          "search_ms": 4.19,
+          "context_chars": 360,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "vacuum-v300:3",
+            "blender-b200:3",
+            "kettle-k100:3"
+          ],
+          "search_ms": 4.257,
+          "context_chars": 360,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "vacuum-v300:3",
+            "blender-b200:3",
+            "kettle-k100:3"
+          ],
+          "search_ms": 3.704,
+          "context_chars": 360,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "vacuum-v300:3",
+            "blender-b200:3",
+            "kettle-k100:3"
+          ],
+          "search_ms": 4.518,
+          "context_chars": 360,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        }
+      }
+    },
+    {
+      "question": "Какой длины кабель у чайника K100?",
+      "relevant": [],
+      "expected": "В базе знаний нет ответа на этот вопрос.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "kettle-k100:2",
+            "kettle-k100:1",
+            "kettle-k100:3"
+          ],
+          "search_ms": 4.811,
+          "context_chars": 384,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "kettle-k100:2",
+            "kettle-k100:1",
+            "kettle-k100:3"
+          ],
+          "search_ms": 5.048,
+          "context_chars": 384,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "kettle-k100:2",
+            "kettle-k100:1",
+            "kettle-k100:3"
+          ],
+          "search_ms": 4.227,
+          "context_chars": 384,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "kettle-k100:2",
+            "kettle-k100:1",
+            "kettle-k100:3"
+          ],
+          "search_ms": 4.719,
+          "context_chars": 384,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        }
+      }
+    },
+    {
+      "question": "Можно ли мыть насадку B200 в посудомоечной машине?",
+      "relevant": [],
+      "expected": "В базе знаний нет ответа на этот вопрос.",
+      "runs": {
+        "Обычный": {
+          "found": [
+            "vacuum-v300:2",
+            "blender-b200:2",
+            "vacuum-v300:1"
+          ],
+          "search_ms": 5.829,
+          "context_chars": 421,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        },
+        "Hybrid Search": {
+          "found": [
+            "blender-b200:2",
+            "blender-b200:1",
+            "blender-b200:4"
+          ],
+          "search_ms": 4.978,
+          "context_chars": 533,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        },
+        "Metadata Filtering": {
+          "found": [
+            "blender-b200:2",
+            "blender-b200:1",
+            "blender-b200:4"
+          ],
+          "search_ms": 5.072,
+          "context_chars": 533,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        },
+        "Оба метода": {
+          "found": [
+            "blender-b200:2",
+            "blender-b200:1",
+            "blender-b200:4"
+          ],
+          "search_ms": 5.025,
+          "context_chars": 533,
+          "reply": {
+            "answer": "В базе знаний нет ответа на этот вопрос.",
+            "sources": []
+          }
+        }
+      }
+    }
+  ]
+}
