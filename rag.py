@@ -33,6 +33,10 @@ def load_chunks(path: Path = KNOWLEDGE_PATH) -> list[dict[str, str]]:
     return chunks
 
 
+def words(text):
+    return set(re.findall(r"[^\W_]+(?:-[^\W_]+)*", text.lower().replace("ё", "е")))
+
+
 class RAG:
     def __init__(self):
         import numpy as np
@@ -43,8 +47,10 @@ class RAG:
         passages = [f"{chunk['title']}. {chunk['section']}\n{chunk['text']}" for chunk in self.chunks]
         self.vectors = np.array(list(self.model.embed(passages)))
         self.norms = np.linalg.norm(self.vectors, axis=1)
+        self.terms = [words(f"{chunk['document_id']} {text}") for chunk, text in zip(self.chunks, passages)]
+        self.product_ids = {chunk["document_id"] for chunk in self.chunks} - {"support-rules"}
 
-    def search(self, question, top_k=3):
+    def search(self, question, top_k=3, *, hybrid=False, filter_products=False):
         import numpy as np
 
         question = question.strip()
@@ -52,8 +58,23 @@ class RAG:
             raise ValueError("Введи вопрос.")
         vector = next(self.model.embed([question]))
         scores = (self.vectors @ vector) / (self.norms * np.linalg.norm(vector))
-        order = np.argsort(-scores, kind="stable")[:top_k]
-        return [dict(self.chunks[i], score=float(scores[i])) for i in order]
+        query_words = words(question) if hybrid or filter_products else set()
+        if hybrid:
+            matches = np.array([len(query_words & terms) for terms in self.terms])
+            if matches.max() > 0:
+                scores = 0.7 * scores + 0.3 * matches / matches.max()
+
+        order = np.argsort(-scores, kind="stable")
+        if filter_products:
+            products = {
+                product_id for product_id in self.product_ids
+                if product_id in query_words or product_id.rsplit("-", 1)[-1] in query_words
+            }
+            if products:
+                allowed = products | {"support-rules"}
+                order = [i for i in order if self.chunks[i]["document_id"] in allowed]
+
+        return [dict(self.chunks[i], score=float(scores[i])) for i in order[:top_k]]
 
 
 def build_context(chunks):
@@ -89,6 +110,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Поиск ответов в базе знаний")
     parser.add_argument("question", nargs="?", help="Вопрос о товаре или правилах поддержки")
     parser.add_argument("--search-only", action="store_true", help="Показать только найденные разделы")
+    parser.add_argument("--hybrid", action="store_true", help="Учесть точные совпадения слов")
+    parser.add_argument("--filter-products", action="store_true", help="Искать по указанным моделям и правилам поддержки")
     args = parser.parse_args()
     if args.question is None:
         result = load_chunks()
@@ -96,7 +119,7 @@ if __name__ == "__main__":
         import requests
 
         try:
-            found = RAG().search(args.question)
+            found = RAG().search(args.question, hybrid=args.hybrid, filter_products=args.filter_products)
             result = found if args.search_only else answer_question(args.question, found)
         except (ValueError, requests.RequestException) as error:
             parser.exit(1, f"Ошибка: {error}\n")

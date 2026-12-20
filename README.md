@@ -12,13 +12,32 @@ Workflow (Sequential): отзыв → анализ по JSON Schema → пров
 
 Запуск
 
-Нужен Python 3.10+
-Скопировать .env.example в .env и указать OPENROUTER_API_KEY
+Нужен Python 3.10+. Команды выполняются в PowerShell из папки проекта.
 
-python -m pip install -r requirements.txt
-python main.py "Товар хороший, но доставка задержалась."
-python main.py --workflow "Товар хороший, но доставка задержалась."
-python main.py --test
+```powershell
+if (!(Test-Path .venv)) { python -m venv .venv }
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Для запросов к OpenRouter укажи `OPENROUTER_API_KEY` в `.env`.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 main.py "Товар хороший, но доставка задержалась."
+.\.venv\Scripts\python.exe -X utf8 main.py --workflow "Товар хороший, но доставка задержалась."
+.\.venv\Scripts\python.exe -X utf8 main.py --test
+```
+
+`--test` повторяет сравнение ДЗ 1 и обновляет `results.json`.
+
+Эксперименты ДЗ 2–4 собраны в [experiments.ipynb](experiments.ipynb).
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install notebook
+.\.venv\Scripts\python.exe -m notebook experiments.ipynb
+```
+
+В Jupyter выбери ядро проекта `.venv` и запусти ячейки нужного задания по порядку.
 
 Результаты ДЗ 1
 
@@ -46,7 +65,11 @@ Workflow не улучшил accuracy и потребовал больше вр�
 
 ReviewAnalysis описывает результат анализа: sentiment - тональность, problems - список проблем, rating - оценка 1–5 или null, если её нет в отзыве, confidence - уверенность 0–1, needs_attention - нужно ли внимание оператора.
 
-Получить JSON Schema через model_json_schema(): python main.py --schema.
+Схема в JSON выводится этой командой.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 main.py --schema
+```
 
 Схема задаёт обязательные поля, типы, значения sentiment и диапазоны rating и confidence, допускает null для rating и запрещает дополнительные поля. Только Python-валидатор проверяет, что проблемы не пустые и при их наличии needs_attention равен true.
 
@@ -66,9 +89,11 @@ analyze_with_retry проверяет ответ через Pydantic. При о�
 
 ДЗ 2. Интеграция
 
-Команда `python main.py --workflow "Крышка термоса протекает."` запускает оба этапа. После трёх ошибок валидации workflow завершает работу до генерации ответа.
+```powershell
+.\.venv\Scripts\python.exe -X utf8 main.py --workflow "Крышка термоса протекает."
+```
 
-Открыть `experiments.ipynb` из папки проекта и выбрать Python с установленными зависимостями. Ячейка «Задание 5. Интеграция» проверяет обычный запуск, исправление после повтора и остановку по лимиту.
+Ячейка «Задание 5. Интеграция» в `experiments.ipynb` проверяет обычный запуск, повтор после ошибки и остановку по лимиту.
 
 ДЗ 3. Инструменты
 
@@ -83,7 +108,7 @@ analyze_with_retry проверяет ответ через Pydantic. При о�
 Проверка из корня проекта без API-ключа.
 
 ```powershell
-python -c "import support_tools as s; print(s.get_product('kettle-k100')); print(s.check_warranty('kettle-k100', '2026-03-10', '2026-06-15')); print(s.get_support_policy('warranty_active'))"
+.\.venv\Scripts\python.exe -X utf8 -c "import support_tools as s; print(s.get_product('kettle-k100')); print(s.check_warranty('kettle-k100', '2026-03-10', '2026-06-15')); print(s.get_support_policy('warranty_active'))"
 ```
 
 ДЗ 3. Tool Calling
@@ -91,8 +116,8 @@ python -c "import support_tools as s; print(s.get_product('kettle-k100')); print
 `--tools` запускает workflow с инструментами. На этапе ответа модель получает их JSON Schema. Python выполняет вызовы и возвращает результаты модели. Допускается до шести запросов к модели на этапе ответа.
 
 ```powershell
-python main.py --tools "Какой объём у чайника kettle-k100?"
-python main.py --tools "Чайник kettle-k100 перестал греть. Купил 2026-03-10. Действует ли гарантия на 2026-06-15 и что делать?"
+.\.venv\Scripts\python.exe -X utf8 main.py --tools "Какой объём у чайника kettle-k100?"
+.\.venv\Scripts\python.exe -X utf8 main.py --tools "Чайник kettle-k100 перестал греть. Купил 2026-03-10. Действует ли гарантия на 2026-06-15 и что делать?"
 ```
 
 На первом запросе нужен `get_product`. Во втором `check_warranty` проверяет срок, а `get_support_policy` даёт порядок действий для полученного статуса. Вызовы и результаты выводятся в stderr, ответ клиенту входит в итоговый JSON.
@@ -102,7 +127,7 @@ python main.py --tools "Чайник kettle-k100 перестал греть. К
 `support_mcp.py` публикует все три функции через stdio. Клиент запускает сервер, получает список инструментов и выполняет запросы модели через MCP.
 
 ```powershell
-python main.py --mcp "Чайник kettle-k100 перестал греть. Купил 2026-03-10. Действует ли гарантия на 2026-06-15 и что делать?"
+.\.venv\Scripts\python.exe -X utf8 main.py --mcp "Чайник kettle-k100 перестал греть. Купил 2026-03-10. Действует ли гарантия на 2026-06-15 и что делать?"
 ```
 
 ДЗ 3. Обработка ошибок и безопасность
@@ -132,8 +157,8 @@ python main.py --mcp "Чайник kettle-k100 перестал греть. Ку
 Агент написан на Python. Режим `--agent` передаёт исходное обращение модели сразу. Ответ выводится в JSON.
 
 ```powershell
-python main.py --agent "Какой объём у чайника kettle-k100?"
-python main.py --agent "Блендер blender-b200 перестал включаться. Купил 2024-01-15. Проверьте гарантию на 2026-06-15 и подскажите, что делать."
+.\.venv\Scripts\python.exe -X utf8 main.py --agent "Какой объём у чайника kettle-k100?"
+.\.venv\Scripts\python.exe -X utf8 main.py --agent "Блендер blender-b200 перестал включаться. Купил 2024-01-15. Проверьте гарантию на 2026-06-15 и подскажите, что делать."
 ```
 
 В первом запросе агент вызвал `get_product` и ответил «1,7 л». Во втором модель в одном шаге запросила `get_product` и `check_warranty`. Гарантия истекла 2025-01-13. На следующем шаге агент вызвал `get_support_policy` с темой `warranty_expired` и предложил обратиться в сервисный центр. Поиск товара во втором запросе был избыточным.
@@ -168,14 +193,34 @@ python main.py --agent "Блендер blender-b200 перестал включ�
 
 `rag.py` делит документы по заголовкам разделов. Получается 16 фрагментов. Один раздел отвечает за одну тему, поэтому, например, срок гарантии сохраняется вместе с условием о дне покупки. У каждого фрагмента есть ID, ID и название документа, название раздела и имя файла.
 
-Проверка без API - `python -X utf8 rag.py`.
+Посмотреть все 16 фрагментов можно без ключа OpenRouter.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 rag.py
+```
 
 ДЗ 5. Поиск ответа в базе знаний
 
 MiniLM переводит вопрос и разделы базы в наборы чисел, чтобы сравнить их по смыслу. Программа отправляет вопрос и три самых близких раздела в OpenRouter. Модель отвечает и указывает, откуда взяла информацию. Если сведений нет, она так и пишет.
 
-Запуск в PowerShell из папки проекта:
-
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 rag.py "Какая гарантия на пылесос V300?"
 ```
+
+Ответ должен содержать «730 дней» и ссылку `[vacuum-v300:3]`. При первом поиске скачивается MiniLM.
+
+ДЗ 5. Улучшение поиска
+
+- `--hybrid` учитывает смысл вопроса и совпадения слов. Так поиск может поднять выше раздел с точным названием, например HEPA.
+- `--filter-products` ищет по указанным моделям и общим правилам поддержки. Если знакомой модели в вопросе нет, поиск идёт по всей базе.
+
+Четыре варианта поиска на одном примере. `--search-only` выводит найденные разделы без обращения к OpenRouter.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 rag.py --search-only "vacuum-v300"
+.\.venv\Scripts\python.exe -X utf8 rag.py --search-only --hybrid "vacuum-v300"
+.\.venv\Scripts\python.exe -X utf8 rag.py --search-only --filter-products "vacuum-v300"
+.\.venv\Scripts\python.exe -X utf8 rag.py --search-only --hybrid --filter-products "vacuum-v300"
+```
+
+В этом примере обычный поиск выводит один раздел про блендер. С каждым из новых режимов все три раздела относятся к V300.
