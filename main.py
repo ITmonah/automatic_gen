@@ -405,6 +405,7 @@ if __name__ == "__main__":
     tools_group.add_argument("--tools", action="store_true", help="Запустить workflow с Tool Calling")
     tools_group.add_argument("--mcp", action="store_true", help="Запустить workflow с MCP-инструментами")
     tools_group.add_argument("--agent", action="store_true", help="Запустить агента поддержки")
+    tools_group.add_argument("--rag", action="store_true", help="Найти ответ в базе знаний")
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--schema", action="store_true")
     args = parser.parse_args()
@@ -415,8 +416,13 @@ if __name__ == "__main__":
         if args.test:
             compare()
             sys.exit(0)
-        review = " ".join(args.review) if args.review else input("Отзыв: ")
-        if args.tools or args.mcp or args.agent:
+        review = " ".join(args.review) if args.review else input("Вопрос: " if args.rag else "Отзыв: ")
+        if args.rag:
+            from rag import RAG, answer_question
+
+            chunks = RAG().search(review)
+            result = answer_question(review, chunks, request=request_llm)
+        elif args.tools or args.mcp or args.agent:
             trace = []
             if args.agent:
                 result = run_agent(review, trace=trace)

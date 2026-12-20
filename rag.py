@@ -84,13 +84,14 @@ def build_context(chunks):
     )
 
 
-def answer_question(question, chunks):
-    from main import request_llm
-
+def answer_question(question, chunks, *, request=None):
     if not chunks:
         return {"answer": NO_ANSWER, "sources": []}
+    if request is None:
+        from main import request_llm as request
+
     context = build_context(chunks)
-    answer = request_llm(RAG_PROMPT, f"Фрагменты:\n{context}\n\nВопрос: {question}")
+    answer = request(RAG_PROMPT, f"Фрагменты:\n{context}\n\nВопрос: {question}")
     if not isinstance(answer, str) or not answer.strip():
         raise ValueError("Модель вернула пустой ответ.")
     answer = answer.strip()
