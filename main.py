@@ -369,7 +369,11 @@ def compare():
             start = time.perf_counter()
             try:
                 run = {"result": solve(review, stats), "error": None}
-            except (ValueError, requests.RequestException) as error:
+            except requests.RequestException as error:
+                raise ValueError(f"Сравнение прервано. {error}") from error
+            except ValueError as error:
+                if stats["calls"] == 0:
+                    raise
                 run = {"result": None, "error": str(error)}
                 stats["tokens"] = None
             run.update(seconds=round(time.perf_counter() - start, 3), **stats)
@@ -377,7 +381,6 @@ def compare():
             print(f"{index}/{len(TESTS)} {name}: {'OK' if run['result'] else run['error']}", flush=True)
             time.sleep(4)
         report["cases"].append(case)
-        path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     report["summary"] = {}
     for name in ("one_shot", "workflow"):

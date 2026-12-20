@@ -45,7 +45,8 @@ async def serve():
 @contextmanager
 def open_support_mcp():
     params = StdioServerParameters(command=sys.executable, args=[str(Path(__file__).resolve())])
-    with ExitStack() as stack:
+    stack = ExitStack()
+    try:
         portal = stack.enter_context(start_blocking_portal())
         errlog = sys.stderr
         try:
@@ -75,6 +76,9 @@ def open_support_mcp():
             return {"error": "MCP не вернул структурированный результат"}
 
         yield tools, execute
+    finally:
+        # Закрытие транспорта не должно оборачивать ошибку вызывающего кода.
+        stack.close()
 
 
 if __name__ == "__main__":
