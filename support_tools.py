@@ -7,6 +7,10 @@ class ToolError(ValueError):
     pass
 
 
+class ToolExecutionError(ToolError):
+    pass
+
+
 PRODUCTS = {
     "kettle-k100": {
         "name": "Электрочайник K100",
@@ -142,4 +146,4 @@ def call_support_tool(name, arguments):
     except ToolError:
         raise
     except Exception as error:
-        raise ToolError("Не удалось выполнить инструмент") from error
+        raise ToolExecutionError("Не удалось выполнить инструмент") from error
