@@ -4,3 +4,5 @@ pydantic==2.14.4
 mcp==2.3.0
 jsonschema==4.26.0
 matplotlib==3.10.9
+numpy==2.2.6
+fastembed==0.8.0
